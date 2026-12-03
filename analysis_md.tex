@@ -1,0 +1,874 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={태양광 발전량 및 인버터 효율 분석},
+  pdfauthor={작성자},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{태양광 발전량 및 인버터 효율 분석}
+\author{작성자}
+\date{2025-11-17}
+
+\begin{document}
+\maketitle
+
+\subsection{0. 패키지 로드 및 작업 디렉터리
+설정}\label{uxd328uxd0a4uxc9c0-uxb85cuxb4dc-uxbc0f-uxc791uxc5c5-uxb514uxb809uxd130uxb9ac-uxc124uxc815}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# install.packages(c("tidyverse", "lubridate", "corrplot", "stringr", "viridis", "forecast"))}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(lubridate)}
+\FunctionTok{library}\NormalTok{(corrplot)}
+\FunctionTok{library}\NormalTok{(stringr)}
+\FunctionTok{library}\NormalTok{(viridis)}
+\FunctionTok{library}\NormalTok{(forecast)}
+
+\CommentTok{\# setwd("C:/RWorks")   \# 필요 시 수정}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{1. 데이터 불러오기 및 기본
+전처리}\label{uxb370uxc774uxd130-uxbd88uxb7ecuxc624uxae30-uxbc0f-uxae30uxbcf8-uxc804uxcc98uxb9ac}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{power }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"power.csv"}\NormalTok{)}
+
+\FunctionTok{glimpse}\NormalTok{(power)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 19,942
+## Columns: 19
+## $ pow_index        <dbl> 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16~
+## $ pow_id           <dbl> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,~
+## $ pow_date         <date> 2017-05-26, 2017-05-26, 2017-05-26, 2017-05-26, 2017~
+## $ pow_time         <time> 12:07:28, 12:28:37, 12:35:42, 12:42:47, 12:49:47, 12~
+## $ pow_dcv          <dbl> 507, 516, 507, 511, 512, 519, 506, 509, 510, 505, 508~
+## $ pow_dca          <dbl> 167, 168, 172, 169, 170, 168, 173, 174, 171, 172, 173~
+## $ pow_dcp          <dbl> 8500, 8700, 8700, 8600, 8700, 8700, 8700, 8800, 8700,~
+## $ pow_acvr         <dbl> 403, 403, 403, 403, 403, 402, 402, 402, 401, 401, 401~
+## $ pow_acvs         <dbl> 406, 406, 405, 406, 406, 404, 405, 405, 404, 404, 403~
+## $ pow_acvt         <dbl> 403, 403, 403, 403, 403, 401, 402, 402, 402, 401, 401~
+## $ pow_acar         <dbl> 118, 120, 121, 120, 120, 121, 122, 122, 121, 121, 123~
+## $ pow_acas         <dbl> 118, 121, 122, 120, 121, 121, 121, 123, 122, 121, 123~
+## $ pow_acat         <dbl> 117, 120, 121, 119, 120, 121, 121, 122, 120, 120, 122~
+## $ pow_acp          <dbl> 8200, 8400, 8500, 8300, 8400, 8400, 8500, 8500, 8400,~
+## $ pow_pf           <dbl> 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9~
+## $ pow_totpower     <dbl> 117000, 120000, 121000, 122000, 123000, 124000, 12500~
+## $ pow_dev_totpower <chr> "NULL", "NULL", "NULL", "NULL", "NULL", "NULL", "NULL~
+## $ pow_freq         <dbl> 59.9, 60.0, 60.0, 60.0, 59.9, 59.9, 59.9, 60.0, 59.9,~
+## $ pow_inv_id       <chr> "NULL", "NULL", "NULL", "NULL", "NULL", "NULL", "NULL~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 날짜/시간, 파생 변수 생성}
+\NormalTok{power }\OtherTok{\textless{}{-}}\NormalTok{ power }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{pow\_datetime =} \FunctionTok{ymd\_hms}\NormalTok{(}\FunctionTok{paste}\NormalTok{(pow\_date, pow\_time)),}
+    \AttributeTok{date   =} \FunctionTok{as\_date}\NormalTok{(pow\_datetime),}
+    \AttributeTok{hour   =} \FunctionTok{hour}\NormalTok{(pow\_datetime),}
+    \AttributeTok{month  =} \FunctionTok{month}\NormalTok{(pow\_datetime),}
+    \AttributeTok{season =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{12}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Winter"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{3}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{5}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Spring"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{6}\NormalTok{, }\DecValTok{7}\NormalTok{, }\DecValTok{8}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Summer"}\NormalTok{,}
+\NormalTok{      month }\SpecialCharTok{\%in\%} \FunctionTok{c}\NormalTok{(}\DecValTok{9}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{11}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Fall"}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(pow\_datetime)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2. 기초 통계량 및
+EDA}\label{uxae30uxcd08-uxd1b5uxacc4uxb7c9-uxbc0f-eda}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# pow\_acp 기초통계량}
+\FunctionTok{summary}\NormalTok{(power}\SpecialCharTok{$}\NormalTok{pow\_acp)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+##     100    3500    5400    5043    6700   11400
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sd}\NormalTok{(power}\SpecialCharTok{$}\NormalTok{pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2115.803
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 주요 수치 변수 기초통계량}
+\NormalTok{numeric\_cols\_raw }\OtherTok{\textless{}{-}}\NormalTok{ power }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}
+\NormalTok{    pow\_dcv, pow\_dca, pow\_dcp,}
+\NormalTok{    pow\_acvr, pow\_acvs, pow\_acvt,}
+\NormalTok{    pow\_acar, pow\_acas, pow\_acat,}
+\NormalTok{    pow\_acp, pow\_pf, pow\_freq}
+\NormalTok{  )}
+
+\FunctionTok{summary}\NormalTok{(numeric\_cols\_raw)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     pow_dcv         pow_dca          pow_dcp         pow_acvr    
+##  Min.   :449.0   Min.   :  1.00   Min.   :    0   Min.   :388.0  
+##  1st Qu.:509.0   1st Qu.: 68.00   1st Qu.: 3600   1st Qu.:398.0  
+##  Median :529.0   Median :101.00   Median : 5500   Median :401.0  
+##  Mean   :532.3   Mean   : 97.78   Mean   : 5148   Mean   :400.6  
+##  3rd Qu.:556.0   3rd Qu.:131.00   3rd Qu.: 6800   3rd Qu.:403.0  
+##  Max.   :638.0   Max.   :222.00   Max.   :11500   Max.   :411.0  
+##     pow_acvs        pow_acvt        pow_acar         pow_acas     
+##  Min.   :390.0   Min.   :384.0   Min.   :  0.10   Min.   :  0.10  
+##  1st Qu.:401.0   1st Qu.:398.0   1st Qu.:  5.40   1st Qu.:  5.30  
+##  Median :404.0   Median :400.0   Median :  8.10   Median :  8.00  
+##  Mean   :403.6   Mean   :400.1   Mean   : 13.37   Mean   : 13.32  
+##  3rd Qu.:406.0   3rd Qu.:402.0   3rd Qu.: 10.10   3rd Qu.: 10.10  
+##  Max.   :415.0   Max.   :412.0   Max.   :159.00   Max.   :159.00  
+##     pow_acat         pow_acp          pow_pf          pow_freq    
+##  Min.   :  0.10   Min.   :  100   Min.   :0.0000   Min.   :59.90  
+##  1st Qu.:  5.30   1st Qu.: 3500   1st Qu.:0.9000   1st Qu.:59.90  
+##  Median :  8.00   Median : 5400   Median :0.9000   Median :60.00  
+##  Mean   : 13.29   Mean   : 5043   Mean   :0.9078   Mean   :59.95  
+##  3rd Qu.: 10.00   3rd Qu.: 6700   3rd Qu.:0.9000   3rd Qu.:60.00  
+##  Max.   :158.00   Max.   :11400   Max.   :2.0000   Max.   :60.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# pow\_acp 분포 히스토그램}
+\FunctionTok{ggplot}\NormalTok{(power, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pow\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{50}\NormalTok{, }\AttributeTok{fill =} \StringTok{"grey70"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"AC 전력(pow\_acp) 분포 (정제 전)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"pow\_acp (W 가정)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"count"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/hist-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 시간에 따른 pow\_acp 변화 (정제 전)}
+\FunctionTok{ggplot}\NormalTok{(power, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pow\_datetime, }\AttributeTok{y =}\NormalTok{ pow\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"정제 전 pow\_acp 시간별 변화"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"pow\_acp (W 가정)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/ts-acp-raw-1.pdf}}
+
+\subsection{3. 데이터 정제(오류/이상치
+제거)}\label{uxb370uxc774uxd130-uxc815uxc81cuxc624uxb958uxc774uxc0c1uxce58-uxc81cuxac70}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3{-}1. 기준 통계 계산: \textquotesingle{}정상적인 주간 데이터\textquotesingle{} 기준}
+\NormalTok{day\_stats }\OtherTok{\textless{}{-}}\NormalTok{ power }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(hour }\SpecialCharTok{\textgreater{}=} \DecValTok{5}\NormalTok{, hour }\SpecialCharTok{\textless{}=} \DecValTok{18}\NormalTok{, pow\_acp }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}  \CommentTok{\# 태양광 발전 가능 시간대}
+  \FunctionTok{arrange}\NormalTok{(pow\_datetime) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{diff\_acp =} \FunctionTok{abs}\NormalTok{(pow\_acp }\SpecialCharTok{{-}} \FunctionTok{lag}\NormalTok{(pow\_acp))) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{q99\_power =} \FunctionTok{quantile}\NormalTok{(pow\_acp, }\FloatTok{0.99}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),   }\CommentTok{\# pow\_acp 상위 1\%}
+    \AttributeTok{q99\_diff  =} \FunctionTok{quantile}\NormalTok{(diff\_acp, }\FloatTok{0.99}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)   }\CommentTok{\# 변화량 상위 1\%}
+\NormalTok{  )}
+
+\NormalTok{upper\_physical  }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{(day\_stats}\SpecialCharTok{$}\NormalTok{q99\_power) }\SpecialCharTok{*} \FloatTok{1.2}  \CommentTok{\# 20\% 여유 버퍼}
+\NormalTok{spike\_threshold }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{(day\_stats}\SpecialCharTok{$}\NormalTok{q99\_diff)}
+
+\NormalTok{upper\_physical}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 10200
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{spike\_threshold}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 5400
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3{-}2. 규칙 기반 오류 플래그 생성}
+\NormalTok{power\_flagged }\OtherTok{\textless{}{-}}\NormalTok{ power }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(pow\_datetime) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \CommentTok{\# 규칙 1: 음수 또는 NA 전력}
+    \AttributeTok{r1\_negative\_or\_na =} \FunctionTok{is.na}\NormalTok{(pow\_acp) }\SpecialCharTok{|}\NormalTok{ pow\_acp }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{,}
+    
+    \CommentTok{\# 규칙 2: 야간인데 전력이 큰 경우 (5시 이전, 18시 이후에 pow\_acp \textgreater{} 50W)}
+    \AttributeTok{r2\_night\_power =}\NormalTok{ (hour }\SpecialCharTok{\textless{}} \DecValTok{5} \SpecialCharTok{|}\NormalTok{ hour }\SpecialCharTok{\textgreater{}} \DecValTok{18}\NormalTok{) }\SpecialCharTok{\&}\NormalTok{ pow\_acp }\SpecialCharTok{\textgreater{}} \DecValTok{50}\NormalTok{,}
+    
+    \CommentTok{\# 규칙 3: 시스템 물리 한계 초과}
+    \AttributeTok{r3\_too\_high =}\NormalTok{ pow\_acp }\SpecialCharTok{\textgreater{}}\NormalTok{ upper\_physical,}
+    
+    \CommentTok{\# 규칙 4: 바로 이전 시점 대비 비정상적으로 큰 스파이크}
+    \AttributeTok{r4\_spike =} \FunctionTok{abs}\NormalTok{(pow\_acp }\SpecialCharTok{{-}} \FunctionTok{lag}\NormalTok{(pow\_acp)) }\SpecialCharTok{\textgreater{}}\NormalTok{ spike\_threshold,}
+    
+    \CommentTok{\# 규칙 5: 전력이 큰데 상전류가 0 (센서/통신 오류 의심)}
+    \AttributeTok{r5\_no\_current =}
+\NormalTok{      pow\_acp }\SpecialCharTok{\textgreater{}} \DecValTok{500} \SpecialCharTok{\&}
+\NormalTok{      (}\FunctionTok{coalesce}\NormalTok{(pow\_acar, }\DecValTok{0}\NormalTok{) }\SpecialCharTok{+}
+         \FunctionTok{coalesce}\NormalTok{(pow\_acas, }\DecValTok{0}\NormalTok{) }\SpecialCharTok{+}
+         \FunctionTok{coalesce}\NormalTok{(pow\_acat, }\DecValTok{0}\NormalTok{)) }\SpecialCharTok{==} \DecValTok{0}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \CommentTok{\# 통합 오류 플래그}
+    \AttributeTok{is\_error =}\NormalTok{ r1\_negative\_or\_na }\SpecialCharTok{|}\NormalTok{ r2\_night\_power }\SpecialCharTok{|}
+\NormalTok{      r3\_too\_high }\SpecialCharTok{|}\NormalTok{ r4\_spike }\SpecialCharTok{|}\NormalTok{ r5\_no\_current,}
+    
+    \CommentTok{\# 오류 사유 문자열}
+    \AttributeTok{error\_reason =} \FunctionTok{paste}\NormalTok{(}
+      \FunctionTok{ifelse}\NormalTok{(r1\_negative\_or\_na, }\StringTok{"neg\_or\_na"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+      \FunctionTok{ifelse}\NormalTok{(r2\_night\_power,    }\StringTok{"night\_power"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+      \FunctionTok{ifelse}\NormalTok{(r3\_too\_high,       }\StringTok{"too\_high"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+      \FunctionTok{ifelse}\NormalTok{(r4\_spike,          }\StringTok{"spike"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+      \FunctionTok{ifelse}\NormalTok{(r5\_no\_current,     }\StringTok{"no\_current"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+      \AttributeTok{sep =} \StringTok{";"}
+\NormalTok{    ),}
+    \AttributeTok{error\_reason =} \FunctionTok{str\_replace\_all}\NormalTok{(error\_reason, }\StringTok{"\^{};+|;+$"}\NormalTok{, }\StringTok{""}\NormalTok{),}
+    \AttributeTok{error\_reason =} \FunctionTok{str\_replace\_all}\NormalTok{(error\_reason, }\StringTok{";\{2,\}"}\NormalTok{, }\StringTok{";"}\NormalTok{)}
+\NormalTok{  )}
+
+\CommentTok{\# 3{-}3. 정제 결과 요약}
+\FunctionTok{table}\NormalTok{(power\_flagged}\SpecialCharTok{$}\NormalTok{is\_error)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## FALSE  TRUE 
+## 19694   247
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{colSums}\NormalTok{(}\FunctionTok{select}\NormalTok{(power\_flagged, }\FunctionTok{starts\_with}\NormalTok{(}\StringTok{"r"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## r1_negative_or_na    r2_night_power       r3_too_high          r4_spike 
+##                 0                45                 9                NA 
+##     r5_no_current 
+##                 0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 오류 데이터 예시}
+\NormalTok{power\_errors }\OtherTok{\textless{}{-}}\NormalTok{ power\_flagged }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(is\_error)}
+\FunctionTok{head}\NormalTok{(power\_errors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 6 x 31
+##   pow_index pow_id pow_date   pow_time pow_dcv pow_dca pow_dcp pow_acvr pow_acvs
+##       <dbl>  <dbl> <date>     <time>     <dbl>   <dbl>   <dbl>    <dbl>    <dbl>
+## 1      1502      1 2017-05-31 20:33:34     523      68    3500      400      402
+## 2      1503      1 2017-05-31 20:48:16     522      76    4000      401      404
+## 3      1504      1 2017-06-01 10:49:16     477       3     100      400      402
+## 4       340      1 2017-06-01 11:00:22     536     135    7200      397      400
+## 5      1505      1 2017-06-01 11:34:16     501      10     500      400      402
+## 6       344      1 2017-06-01 11:38:22     568     109    6200      397      400
+## # i 22 more variables: pow_acvt <dbl>, pow_acar <dbl>, pow_acas <dbl>,
+## #   pow_acat <dbl>, pow_acp <dbl>, pow_pf <dbl>, pow_totpower <dbl>,
+## #   pow_dev_totpower <chr>, pow_freq <dbl>, pow_inv_id <chr>,
+## #   pow_datetime <dttm>, date <date>, hour <int>, month <dbl>, season <chr>,
+## #   r1_negative_or_na <lgl>, r2_night_power <lgl>, r3_too_high <lgl>,
+## #   r4_spike <lgl>, r5_no_current <lgl>, is_error <lgl>, error_reason <chr>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3{-}4. 정제된 데이터셋}
+\NormalTok{power\_clean }\OtherTok{\textless{}{-}}\NormalTok{ power\_flagged }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\NormalTok{is\_error)}
+
+\CommentTok{\# 3{-}5. 정제 전/후 비교 그래프}
+\FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{data =}\NormalTok{ power, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pow\_datetime, }\AttributeTok{y =}\NormalTok{ pow\_acp),}
+            \AttributeTok{alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{data =}\NormalTok{ power\_clean, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pow\_datetime, }\AttributeTok{y =}\NormalTok{ pow\_acp),}
+            \AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.7}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"pow\_acp 정제 전/후 비교"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"pow\_acp (W)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/power-clean-1.pdf}}
+
+\subsection{4. 상관분석}\label{uxc0c1uxad00uxbd84uxc11d}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{numeric\_cols\_clean }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}
+\NormalTok{    pow\_dcv, pow\_dca, pow\_dcp,}
+\NormalTok{    pow\_acvr, pow\_acvs, pow\_acvt,}
+\NormalTok{    pow\_acar, pow\_acas, pow\_acat,}
+\NormalTok{    pow\_acp, pow\_pf, pow\_freq}
+\NormalTok{  )}
+
+\NormalTok{cor\_mat }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(numeric\_cols\_clean, }\AttributeTok{use =} \StringTok{"complete.obs"}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(cor\_mat, }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          pow_dcv pow_dca pow_dcp pow_acvr pow_acvs pow_acvt pow_acar pow_acas
+## pow_dcv    1.000  -0.307  -0.181    0.266    0.323    0.261   -0.206   -0.206
+## pow_dca   -0.307   1.000   0.989    0.146    0.129    0.086    0.352    0.352
+## pow_dcp   -0.181   0.989   1.000    0.196    0.185    0.133    0.331    0.331
+## pow_acvr   0.266   0.146   0.196    1.000    0.980    0.968   -0.048   -0.048
+## pow_acvs   0.323   0.129   0.185    0.980    1.000    0.958   -0.068   -0.069
+## pow_acvt   0.261   0.086   0.133    0.968    0.958    1.000   -0.055   -0.055
+## pow_acar  -0.206   0.352   0.331   -0.048   -0.068   -0.055    1.000    1.000
+## pow_acas  -0.206   0.352   0.331   -0.048   -0.069   -0.055    1.000    1.000
+## pow_acat  -0.206   0.352   0.331   -0.048   -0.069   -0.055    1.000    1.000
+## pow_acp   -0.171   0.987   1.000    0.199    0.189    0.136    0.318    0.318
+## pow_pf     0.259   0.236   0.271    0.096    0.101    0.079   -0.008   -0.008
+## pow_freq   0.024  -0.004   0.000    0.032    0.033    0.032   -0.002   -0.002
+##          pow_acat pow_acp pow_pf pow_freq
+## pow_dcv    -0.206  -0.171  0.259    0.024
+## pow_dca     0.352   0.987  0.236   -0.004
+## pow_dcp     0.331   1.000  0.271    0.000
+## pow_acvr   -0.048   0.199  0.096    0.032
+## pow_acvs   -0.069   0.189  0.101    0.033
+## pow_acvt   -0.055   0.136  0.079    0.032
+## pow_acar    1.000   0.318 -0.008   -0.002
+## pow_acas    1.000   0.318 -0.008   -0.002
+## pow_acat    1.000   0.317 -0.008   -0.002
+## pow_acp     0.317   1.000  0.288    0.000
+## pow_pf     -0.008   0.288  1.000    0.000
+## pow_freq   -0.002   0.000  0.000    1.000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{corrplot}\NormalTok{(}
+\NormalTok{  cor\_mat,}
+  \AttributeTok{method      =} \StringTok{"color"}\NormalTok{,}
+  \AttributeTok{type        =} \StringTok{"full"}\NormalTok{,}
+  \AttributeTok{addCoef.col =} \StringTok{"black"}\NormalTok{,}
+  \AttributeTok{number.cex  =}\NormalTok{ .}\DecValTok{7}\NormalTok{,}
+  \AttributeTok{tl.col      =} \StringTok{"black"}\NormalTok{,}
+  \AttributeTok{tl.srt      =} \DecValTok{45}\NormalTok{,}
+  \AttributeTok{col         =} \FunctionTok{colorRampPalette}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"blue"}\NormalTok{, }\StringTok{"white"}\NormalTok{, }\StringTok{"red"}\NormalTok{))(}\DecValTok{200}\NormalTok{)}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/corr-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(power\_clean, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ pow\_dcp, }\AttributeTok{y =}\NormalTok{ pow\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"DC 전력(pow\_dcp) vs AC 전력(pow\_acp) (정제 후)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"pow\_dcp"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"pow\_acp"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/scatter-dc-ac-1.pdf}}
+
+\subsection{5. 발전량 패턴
+분석}\label{uxbc1cuxc804uxb7c9-uxd328uxd134-uxbd84uxc11d}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 일별 평균 pow\_acp}
+\NormalTok{daily\_mean\_power }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(date) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_acp =} \FunctionTok{mean}\NormalTok{(pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+
+\FunctionTok{ggplot}\NormalTok{(daily\_mean\_power, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ date, }\AttributeTok{y =}\NormalTok{ mean\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{size =} \FloatTok{0.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"일별 평균 발전량 (pow\_acp 기준, 정제 후)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"날짜"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/daily-mean-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월별 평균 pow\_acp}
+\NormalTok{monthly\_mean\_power }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{month\_floor =} \FunctionTok{floor\_date}\NormalTok{(date, }\StringTok{"month"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(month\_floor) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_acp =} \FunctionTok{mean}\NormalTok{(pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+
+\FunctionTok{ggplot}\NormalTok{(monthly\_mean\_power, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ month\_floor, }\AttributeTok{y =}\NormalTok{ mean\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"월별 평균 발전량 (pow\_acp 기준, 정제 후)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"월"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/monthly-mean-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 시간대별 평균 pow\_acp}
+\NormalTok{hourly\_mean\_power\_clean }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(hour) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_acp =} \FunctionTok{mean}\NormalTok{(pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(hour)}
+
+\FunctionTok{ggplot}\NormalTok{(hourly\_mean\_power\_clean, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hour, }\AttributeTok{y =}\NormalTok{ mean\_acp)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"시간대별 평균 발전량 (오류 제거 power\_clean 기준)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대(0\textasciitilde{}23시)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/hourly-mean-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월별 시간대별 평균 pow\_acp}
+\NormalTok{hourly\_monthly }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(month, hour) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_acp =} \FunctionTok{mean}\NormalTok{(pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(hourly\_monthly,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hour, }\AttributeTok{y =}\NormalTok{ mean\_acp, }\AttributeTok{color =} \FunctionTok{factor}\NormalTok{(month))) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{size =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"월별 시간대별 평균 발전량 (power\_clean 기준)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대(0\textasciitilde{}23시)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"월"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/month-hour-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 계절별 시간대별 평균 pow\_acp (line)}
+\NormalTok{hourly\_season }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(season, hour) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_acp =} \FunctionTok{mean}\NormalTok{(pow\_acp, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(hourly\_season, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hour, }\AttributeTok{y =}\NormalTok{ mean\_acp, }\AttributeTok{color =}\NormalTok{ season)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"계절별 시간대별 평균 발전량 (power\_clean 기준)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대(0\textasciitilde{}23시)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"계절"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/season-hour-acp-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 계절별 시간대별 평균 pow\_acp (bar)}
+\FunctionTok{ggplot}\NormalTok{(hourly\_season,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{factor}\NormalTok{(hour), }\AttributeTok{y =}\NormalTok{ mean\_acp, }\AttributeTok{fill =}\NormalTok{ season)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{, }\AttributeTok{position =} \StringTok{"dodge"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"계절별 시간대별 평균 발전량 (Bar Plot, power\_clean 기준)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대(0\textasciitilde{}23시)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 pow\_acp (W)"}\NormalTok{,}
+    \AttributeTok{fill =} \StringTok{"계절"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_discrete}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{as.character}\NormalTok{(}\DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/season-hour-acp-bar-1.pdf}}
+
+\subsection{6. 인버터 효율 분석
+(AC/DC)}\label{uxc778uxbc84uxd130-uxd6a8uxc728-uxbd84uxc11d-acdc}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 인버터 효율 계산}
+\NormalTok{power\_eff }\OtherTok{\textless{}{-}}\NormalTok{ power\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{inverter\_eff =} \FunctionTok{ifelse}\NormalTok{(pow\_dcp }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{, pow\_acp }\SpecialCharTok{/}\NormalTok{ pow\_dcp, }\ConstantTok{NA}\NormalTok{),}
+    \AttributeTok{month\_floor  =} \FunctionTok{floor\_date}\NormalTok{(date, }\StringTok{"month"}\NormalTok{),}
+    \AttributeTok{month        =} \FunctionTok{month}\NormalTok{(date),}
+    \AttributeTok{hour\_eff     =} \FunctionTok{hour}\NormalTok{(pow\_datetime)}
+\NormalTok{  )}
+
+\FunctionTok{summary}\NormalTok{(power\_eff}\SpecialCharTok{$}\NormalTok{inverter\_eff)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+##  0.3333  0.9692  0.9818  0.9691  0.9865  2.0000       7
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 시간대별 평균 효율}
+\NormalTok{hourly\_eff }\OtherTok{\textless{}{-}}\NormalTok{ power\_eff }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(hour\_eff) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_eff =} \FunctionTok{mean}\NormalTok{(inverter\_eff, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+
+\FunctionTok{ggplot}\NormalTok{(hourly\_eff, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hour\_eff, }\AttributeTok{y =}\NormalTok{ mean\_eff)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{size =} \FloatTok{1.1}\NormalTok{, }\AttributeTok{color =} \StringTok{"darkgreen"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"시간대별 평균 인버터 효율"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 효율"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/hourly-eff-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 일별 평균 효율}
+\NormalTok{daily\_eff }\OtherTok{\textless{}{-}}\NormalTok{ power\_eff }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(date) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_eff =} \FunctionTok{mean}\NormalTok{(inverter\_eff, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+
+\FunctionTok{ggplot}\NormalTok{(daily\_eff, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ date, }\AttributeTok{y =}\NormalTok{ mean\_eff)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"blue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"일별 평균 인버터 효율"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"날짜"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"효율"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/daily-eff-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월별 평균 효율}
+\NormalTok{monthly\_eff }\OtherTok{\textless{}{-}}\NormalTok{ power\_eff }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(month\_floor) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{mean\_eff =} \FunctionTok{mean}\NormalTok{(inverter\_eff, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(monthly\_eff, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ month\_floor, }\AttributeTok{y =}\NormalTok{ mean\_eff)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"darkgreen"}\NormalTok{, }\AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{date\_breaks =} \StringTok{"1 month"}\NormalTok{, }\AttributeTok{date\_labels =} \StringTok{"\%Y{-}\%m"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"월별 인버터 평균 효율"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"월"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"인버터 효율 (AC/DC)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{45}\NormalTok{, }\AttributeTok{hjust =} \DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/monthly-eff-plot-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월 × 시간대 평균 효율 히트맵}
+\NormalTok{eff\_month\_hour }\OtherTok{\textless{}{-}}\NormalTok{ power\_eff }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(month, hour\_eff) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{mean\_eff =} \FunctionTok{mean}\NormalTok{(inverter\_eff, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  )}
+
+\FunctionTok{ggplot}\NormalTok{(eff\_month\_hour, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ hour\_eff, }\AttributeTok{y =} \FunctionTok{factor}\NormalTok{(month), }\AttributeTok{fill =}\NormalTok{ mean\_eff)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_tile}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_viridis}\NormalTok{(}
+    \AttributeTok{option =} \StringTok{"inferno"}\NormalTok{,}
+    \AttributeTok{direction =} \DecValTok{1}\NormalTok{,}
+    \AttributeTok{name =} \StringTok{"효율(AC/DC)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \DecValTok{0}\SpecialCharTok{:}\DecValTok{23}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"월 × 시간대 평균 인버터 효율 Heatmap"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"시간대 (0\textasciitilde{}23시)"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"월(1\textasciitilde{}12)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{14}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/eff-heatmap-1.pdf}}
+
+\subsection{7. 인버터 노후화 추정 (Degradation
+Rate)}\label{uxc778uxbc84uxd130-uxb178uxd6c4uxd654-uxcd94uxc815-degradation-rate}
+
+\subsubsection{7.1 단순 선형 회귀 기반
+추정}\label{uxb2e8uxc21c-uxc120uxd615-uxd68cuxadc0-uxae30uxbc18-uxcd94uxc815}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월별 평균 효율 + 시간 변수(t: 경과 개월 수)}
+\NormalTok{monthly\_eff }\OtherTok{\textless{}{-}}\NormalTok{ monthly\_eff }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{t =} \FunctionTok{as.numeric}\NormalTok{(month\_floor }\SpecialCharTok{{-}} \FunctionTok{min}\NormalTok{(month\_floor)) }\SpecialCharTok{/} \FloatTok{30.44}   \CommentTok{\# 경과 개월 수}
+\NormalTok{  )}
+
+\CommentTok{\# 선형 회귀: mean\_eff \textasciitilde{} t}
+\NormalTok{model }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(mean\_eff }\SpecialCharTok{\textasciitilde{}}\NormalTok{ t, }\AttributeTok{data =}\NormalTok{ monthly\_eff)}
+\FunctionTok{summary}\NormalTok{(model)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = mean_eff ~ t, data = monthly_eff)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.009748 -0.003709  0.001074  0.004083  0.006745 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 0.9587325  0.0023345 410.672  < 2e-16 ***
+## t           0.0008777  0.0001857   4.726 0.000147 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.005287 on 19 degrees of freedom
+## Multiple R-squared:  0.5404, Adjusted R-squared:  0.5162 
+## F-statistic: 22.34 on 1 and 19 DF,  p-value: 0.0001469
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(monthly\_eff, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ month\_floor, }\AttributeTok{y =}\NormalTok{ mean\_eff)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"red"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"인버터 효율 노후화 추세 (선형 회귀)"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"월"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"평균 인버터 효율"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{analysis_md_files/figure-latex/degradation-lm-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 월별 기울기 → 연간 노후화율(\%)}
+\NormalTok{b }\OtherTok{\textless{}{-}} \FunctionTok{coef}\NormalTok{(model)[[}\StringTok{"t"}\NormalTok{]]              }\CommentTok{\# monthly slope}
+\NormalTok{degradation\_yearly }\OtherTok{\textless{}{-}}\NormalTok{ b }\SpecialCharTok{*} \DecValTok{12}         \CommentTok{\# yearly degradation (절대값)}
+\NormalTok{degradation\_percent }\OtherTok{\textless{}{-}}\NormalTok{ degradation\_yearly }\SpecialCharTok{*} \DecValTok{100}
+
+\NormalTok{degradation\_percent}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1.053276
+\end{verbatim}
+
+\subsection{7.2 계절성(STL) 제거 후 추세 기반 추정 (데이터 길이 체크
+포함)}\label{uxacc4uxc808uxc131stl-uxc81cuxac70-uxd6c4-uxcd94uxc138-uxae30uxbc18-uxcd94uxc815-uxb370uxc774uxd130-uxae38uxc774-uxccb4uxd06c-uxd3ecuxd568}
+
+n\_months \textless- nrow(monthly\_eff)
+
+if (n\_months \textgreater= 24) \{ \# 24개월 이상일 때만 STL 계절 분해
+수행 ts\_eff \textless- ts(monthly\_eff\$mean\_eff, frequency = 12)
+stl\_eff \textless- stl(ts\_eff, s.window = ``periodic'')
+
+seasonal\_removed \textless- stl\_eff\$time.series{[}, ``trend''{]}
+
+deseason\_df \textless- data.frame( t = monthly\_eff\$t, trend =
+seasonal\_removed )
+
+message(``STL 계절성 분해를 사용하여 추세 기반 노후화율을
+추정했습니다.'')
+
+\} else \{ \# 2년 미만이면 계절성 분해를 생략하고, \# 그냥 월별 평균
+효율을 'trend'로 사용 deseason\_df \textless- data.frame( t =
+monthly\_eff\(t,
+    trend = monthly_eff\)mean\_eff )
+
+message(``월별 데이터가 24개월 미만이어서 STL 계절성 분해를 생략하고,
+단순 추세만 사용합니다.'') \}
+
+\section{추세에 대한 선형
+회귀}\label{uxcd94uxc138uxc5d0-uxb300uxd55c-uxc120uxd615-uxd68cuxadc0}
+
+model\_ds \textless- lm(trend \textasciitilde{} t, data = deseason\_df)
+summary(model\_ds)
+
+coef(model\_ds)
+
+\section{연간 노후화율(\%)}\label{uxc5f0uxac04-uxb178uxd6c4uxd654uxc728}
+
+b\_ds \textless- coef(model\_ds){[}{[}``t''{]}{]}
+degradation\_yearly\_ds \textless- b\_ds * 12 degradation\_percent\_ds
+\textless- degradation\_yearly\_ds * 100
+
+degradation\_percent\_ds
+
+\end{document}
